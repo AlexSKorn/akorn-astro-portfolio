@@ -1,0 +1,184 @@
+%-------------------------
+% Auto-generated from src/data/info.ts by scripts/generate-resume.mts
+% Do not edit manually; update src/data/info.ts and re-run npm run resume:preview
+% Based off of: https://github.com/sb2nov/resume
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Alexander Korn} \\ \vspace{2pt}
+    \small Senior Software Engineer $\cdot$ Identity Infrastructure, OAuth/OIDC \& AI Agent Authentication \\ \vspace{2pt}
+    \small 612-805-3660 $|$
+    \small Austin, TX $|$
+    \href{mailto:alexkorn1122@gmail.com}{\underline{alexkorn1122@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/alex-korn-97510a11b/}{\underline{LinkedIn}} $|$
+    \href{https://github.com/AlexSKorn}{\underline{GitHub}} $|$
+    \href{https://akorn.netlify.app/}{\underline{Portfolio}}
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Senior Software Engineer, AI Agent Identity (Technical Lead)}{April 2026 -- Present}
+      {Twilio (formerly Stytch)}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Led greenfield AI agent identity platform engineering through beta, built for millions of daily auth requests.}
+        \resumeItem{Built production MCP servers and WebMCP integrations exposing platform APIs and the web UI to AI agents.}
+        \resumeItem{Contributed to the IETF OAuth WG on emerging agent identity standards and implemented them in-platform.}
+        \resumeItem{Built the platform's observability and alerting framework for proactive detection and fast incident response.}
+        \resumeItem{Designed and built verifiable agentic-factory coding infra, integrations, workflows, and skills at Twilio.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Senior Software Engineer (Technical Lead)}{August 2024 -- April 2026}
+      {Okta}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Improved Auth0 Actions serverless performance 40\% at 5,000+ RPS, holding P99 latency under 300ms.}
+        \resumeItem{Cut Kubernetes cluster startup time by 45\%, improving resilience during critical traffic spikes.}
+        \resumeItem{Built AI-driven support ticket triage to surface recurring Auth0 Actions issues and accelerate bug fixes.}
+        \resumeItem{Cut CI/CD build and test times 50--80\% by parallelizing pipelines and adding caching.}
+        \resumeItem{Reduced annual infrastructure costs via workload modeling, instance rightsizing, and load balancer tuning.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Senior Software Engineer, Consultant}{March 2022 -- August 2024}
+      {Slalom}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Built Go and AWS serverless services for a Fortune 10 e-commerce client's EU regulatory compliance program.}
+        \resumeItem{Architected scalable, real-time data pipelines and APIs serving millions of users daily.}
+        \resumeItem{Instrumented large-scale distributed systems with observability for data-driven tuning and faster troubleshooting.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Senior Software Engineer}{July 2021 -- March 2022}
+      {Discover Financial Services}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Owned full-lifecycle delivery of a greenfield product, from initial technical architecture through MVP launch.}
+        \resumeItem{Engineered secure, high-concurrency REST APIs and UI supporting millions of daily transactions.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineer II}{October 2020 -- July 2021}
+      {Cox Automotive}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Built a customer-facing API portal for monitoring performance, optimizing usage, and managing integrations.}
+        \resumeItem{Cut deployment time-to-production from 15 minutes to 3 minutes through automated CI/CD workflows.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Early Career Roles}{May 2017 -- October 2020}
+      {Beckman Coulter (Software Engineer II, Intern), Genesis 10 (Contract)}{Chaska \& Minneapolis, MN}
+
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Identity \& Security}{: OAuth 2.0/2.1, OpenID Connect, SAML 2.0 SSO, JWT, MCP Authorization, RBAC} \\
+     \textbf{Languages}{: Go, TypeScript, Python, Java, C\#, SQL} \\
+     \textbf{Cloud \& Infrastructure}{: AWS, Kubernetes, Docker, Terraform, Kafka, Temporal, gRPC, REST, Linux} \\
+     \textbf{Observability}{: Datadog, Grafana, OpenTelemetry} \\
+     \textbf{Frameworks \& Data}{: Node.js, React, Next.js, Flask, Django, Postgres, DynamoDB, Redis, MongoDB, Snowflake} \\
+     \textbf{AI Tooling}{: Claude Code, LangGraph, open-weight LLMs} $|$ \textbf{Certifications}{: AWS Solutions Architect}
+    }}
+ \end{itemize}
+
+%-----------OPEN SOURCE CONTRIBUTIONS-----------
+\section{Open Source Contributions}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Auth0 Deploy CLI \& Authorization Extension} $|$ \emph{JavaScript, Node.js}}{}
+          \resumeItemListStart
+            \resumeItem{Contributed features and fixes to Auth0's deployment CLI and RBAC/permissions extension.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Gustavus Adolphus College}{St. Peter, MN}
+      {B.A., Computer Science}{August 2014 -- June 2018}
+  \resumeSubHeadingListEnd
+
+\end{document}

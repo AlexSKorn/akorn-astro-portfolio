@@ -8,6 +8,21 @@ export interface IHeroProps {
 	name: string;
 }
 
+export interface IExperienceResume {
+	/** Set false to omit from the 1-page resume (e.g. folded into earlyCareerSummary) */
+	include?: boolean;
+	/** Resume role title (defaults to text after " - " in `name`) */
+	title?: string;
+	/** Resume company name (defaults to text before " - " in `name`) */
+	company?: string;
+	/** Resume location (defaults to `location` with " (remote)" stripped) */
+	location?: string;
+	/** Resume date range (defaults to expanded `startDate` -- `endDate`) */
+	dates?: string;
+	/** Tighter resume bullets; falls back to `description` if omitted */
+	bullets?: string[];
+}
+
 export interface IExperience {
 	name: string;
 	location: string;
@@ -15,6 +30,35 @@ export interface IExperience {
 	endDate: string;
 	description: string[];
 	skills?: string[];
+	resume?: IExperienceResume;
+}
+
+export interface IOpenSourceContribution {
+	name: string;
+	technologies: string[];
+	bullets: string[];
+	url?: string;
+	showOnResume?: boolean;
+}
+
+export interface IResumeSkillItem {
+	label: string;
+	items: string[];
+}
+
+export interface IResumeConfig {
+	fullName: string;
+	headline: string;
+	phone: string;
+	location: string;
+	earlyCareerSummary?: {
+		title: string;
+		dates: string;
+		subtitle: string;
+		location: string;
+	};
+	/** Each inner array renders on one line, separated by " | " when multiple groups share a line */
+	skillLines: IResumeSkillItem[][];
 }
 export interface IExperiences {
 	/** Section anchor id; the heading gets `${id}-title` */

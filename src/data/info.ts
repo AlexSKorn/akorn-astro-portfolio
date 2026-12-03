@@ -1,9 +1,99 @@
-import type { ITechnology } from "@types";
+import type {
+	IExperience,
+	IOpenSourceContribution,
+	IResumeConfig,
+	ITechnology,
+} from "@types";
 
 export const info = {
 	baseUrl: "https://akorn.netlify.app",
 	name: "Alex Korn",
 	jobDescription: "Senior Software Engineer · AI, Identity & Distributed Systems",
+
+	resume: {
+		fullName: "Alexander Korn",
+		headline:
+			"Senior Software Engineer · Identity Infrastructure, OAuth/OIDC & AI Agent Authentication",
+		phone: "612-805-3660",
+		location: "Austin, TX",
+		earlyCareerSummary: {
+			title: "Early Career Roles",
+			dates: "May 2017 -- October 2020",
+			subtitle:
+				"Beckman Coulter (Software Engineer II, Intern), Genesis 10 (Contract)",
+			location: "Chaska & Minneapolis, MN",
+		},
+		skillLines: [
+			[
+				{
+					label: "Identity & Security",
+					items: [
+						"OAuth 2.0/2.1",
+						"OpenID Connect",
+						"SAML 2.0 SSO",
+						"JWT",
+						"MCP Authorization",
+						"RBAC",
+					],
+				},
+			],
+			[
+				{
+					label: "Languages",
+					items: ["Go", "TypeScript", "Python", "Java", "C#", "SQL"],
+				},
+			],
+			[
+				{
+					label: "Cloud & Infrastructure",
+					items: [
+						"AWS",
+						"Kubernetes",
+						"Docker",
+						"Terraform",
+						"Kafka",
+						"Temporal",
+						"gRPC",
+						"REST",
+						"Linux",
+					],
+				},
+			],
+			[
+				{
+					label: "Observability",
+					items: ["Datadog", "Grafana", "OpenTelemetry"],
+				},
+			],
+			[
+				{
+					label: "Frameworks & Data",
+					items: [
+						"Node.js",
+						"React",
+						"Next.js",
+						"Flask",
+						"Django",
+						"Postgres",
+						"DynamoDB",
+						"Redis",
+						"MongoDB",
+						"Snowflake",
+					],
+				},
+			],
+			[
+				{
+					label: "AI Tooling",
+					items: ["Claude Code", "LangGraph", "open-weight LLMs"],
+				},
+				{
+					label: "Certifications",
+					items: ["AWS Solutions Architect"],
+				},
+			],
+		],
+	} satisfies IResumeConfig,
 
 	about: `I'm a senior software engineer working on distributed systems and AI platforms. At Twilio I lead the build of a new AI Agent Identity platform, from first commit to production. Before that, at Okta, I worked on Auth0 Actions, the serverless platform that runs customer code inside login flows, holding P99 latency under 300ms at 5,000+ requests per second. Over 8+ years I've owned products end to end, from React frontends to APIs, infrastructure and observability, working directly with product managers and customers on what to build.`,
 
@@ -44,10 +134,11 @@ export const info = {
 			startDate: "Apr 2026",
 			endDate: "Current",
 			description: [
-				"-  Drive organization-wide adoption of AI-powered workflows, agentic loops, and automation, streamlining engineering processes and accelerating delivery across teams",
-				"-  Build and launch a greenfield AI Agent Identity platform from zero to production, scaling to support millions of authorization/authentication requests per day",
-				"-  Contribute to industry working groups defining emerging agent identity standards, then implement those standards within the product",
+				"-  Lead engineering of a greenfield AI Agent Identity platform through beta, architected to scale to millions of authentication and authorization requests per day",
+				"-  Build production MCP servers and WebMCP integrations exposing platform APIs and the web UI to AI agents",
+				"-  Contribute to the IETF OAuth Working Group defining emerging agent identity standards, then implement those standards within the platform",
 				"-  Design and implement the observability, monitoring, and alerting framework, enabling proactive issue detection and rapid incident response",
+				"-  Design and build verifiable, agentic-factory coding infrastructure, integrations, workflows, and skills (Claude Code, automated loops) across Twilio",
 			],
 			skills: [
 				"Go",
@@ -65,6 +156,17 @@ export const info = {
 				"gRPC",
 				"REST",
 			],
+			resume: {
+				title: "Senior Software Engineer, AI Agent Identity (Technical Lead)",
+				company: "Twilio (formerly Stytch)",
+				bullets: [
+					"Led greenfield AI agent identity platform engineering through beta, built for millions of daily auth requests.",
+					"Built production MCP servers and WebMCP integrations exposing platform APIs and the web UI to AI agents.",
+					"Contributed to the IETF OAuth WG on emerging agent identity standards and implemented them in-platform.",
+					"Built the platform's observability and alerting framework for proactive detection and fast incident response.",
+					"Designed and built verifiable agentic-factory coding infra, integrations, workflows, and skills at Twilio.",
+				],
+			},
 		},
 		{
 			name: "Okta - Senior Software Engineer (Auth0 Actions)",
@@ -98,6 +200,17 @@ export const info = {
 				"ArgoCD",
 				"GitHub Actions",
 			],
+			resume: {
+				title: "Senior Software Engineer (Technical Lead)",
+				location: "Austin, TX",
+				bullets: [
+					"Improved Auth0 Actions serverless performance 40% at 5,000+ RPS, holding P99 latency under 300ms.",
+					"Cut Kubernetes cluster startup time by 45%, improving resilience during critical traffic spikes.",
+					"Built AI-driven support ticket triage to surface recurring Auth0 Actions issues and accelerate bug fixes.",
+					"Cut CI/CD build and test times 50--80% by parallelizing pipelines and adding caching.",
+					"Reduced annual infrastructure costs via workload modeling, instance rightsizing, and load balancer tuning.",
+				],
+			},
 		},
 		{
 			name: "Slalom - Senior Software Engineering Consultant",
@@ -134,6 +247,14 @@ export const info = {
 				"Terraform",
 				"Kafka",
 			],
+			resume: {
+				title: "Senior Software Engineer, Consultant",
+				bullets: [
+					"Built Go and AWS serverless services for a Fortune 10 e-commerce client's EU regulatory compliance program.",
+					"Architected scalable, real-time data pipelines and APIs serving millions of users daily.",
+					"Instrumented large-scale distributed systems with observability for data-driven tuning and faster troubleshooting.",
+				],
+			},
 		},
 		{
 			name: "Discover Financial Services - Senior Software Engineer",
@@ -154,6 +275,12 @@ export const info = {
 				"PostgreSQL",
 				"MongoDB",
 			],
+			resume: {
+				bullets: [
+					"Owned full-lifecycle delivery of a greenfield product, from initial technical architecture through MVP launch.",
+					"Engineered secure, high-concurrency REST APIs and UI supporting millions of daily transactions.",
+				],
+			},
 		},
 		{
 			name: "Cox Automotive - Software Engineer II",
@@ -174,6 +301,12 @@ export const info = {
 				"PostgreSQL",
 				"DynamoDB",
 			],
+			resume: {
+				bullets: [
+					"Built a customer-facing API portal for monitoring performance, optimizing usage, and managing integrations.",
+					"Cut deployment time-to-production from 15 minutes to 3 minutes through automated CI/CD workflows.",
+				],
+			},
 		},
 		{
 			name: "Beckman Coulter - Software Engineer II",
@@ -194,6 +327,7 @@ export const info = {
 				"Azure",
 				"MySQL",
 			],
+			resume: { include: false },
 		},
 		{
 			name: "Genesis 10 - Java Developer",
@@ -215,6 +349,7 @@ export const info = {
 				"Azure",
 				"MySQL",
 			],
+			resume: { include: false },
 		},
 		{
 			name: "Beckman Coulter - Software Engineering Intern",
@@ -233,8 +368,20 @@ export const info = {
 				"Azure",
 				"MySQL",
 			],
+			resume: { include: false },
 		},
-	],
+	] satisfies IExperience[],
+
+	openSource: [
+		{
+			name: "Auth0 Deploy CLI & Authorization Extension",
+			technologies: ["JavaScript", "Node.js"],
+			bullets: [
+				"Contributed features and fixes to Auth0's deployment CLI and RBAC/permissions extension.",
+			],
+			showOnResume: true,
+		},
+	] satisfies IOpenSourceContribution[],
 
 	education: [
 		{
@@ -243,6 +390,10 @@ export const info = {
 			startDate: "2014",
 			endDate: "2018",
 			description: ["Bachelor's in Computer Science"],
+			resume: {
+				title: "B.A., Computer Science",
+				dates: "August 2014 -- June 2018",
+			},
 		},
 		{
 			name: "AWS Certified Solutions Architect",
@@ -250,8 +401,9 @@ export const info = {
 			startDate: "",
 			endDate: "",
 			description: [],
+			resume: { include: false },
 		},
-	],
+	] satisfies IExperience[],
 
 	socialMedia: {
 		github: "https://github.com/AlexSKorn",

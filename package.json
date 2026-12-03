@@ -8,7 +8,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "resume:tex": "node scripts/generate-resume.mts",
+    "resume:preview": "node scripts/generate-resume.mts --compile",
+    "resume:publish": "node scripts/generate-resume.mts --publish"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
