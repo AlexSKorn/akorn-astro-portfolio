@@ -11,6 +11,7 @@
     "check": "astro check",
     "resume:tex": "node scripts/generate-resume.mts",
     "resume:preview": "node scripts/generate-resume.mts --compile",
+    "resume:linkedin": "node scripts/generate-resume.mts --linkedin",
     "resume:publish": "node scripts/generate-resume.mts --publish"
   },
   "devDependencies": {

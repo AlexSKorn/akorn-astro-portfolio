@@ -23,6 +23,19 @@ export interface IExperienceResume {
 	bullets?: string[];
 }
 
+export interface IExperienceLinkedIn {
+	/** LinkedIn role title (defaults to text after " - " in `name`) */
+	title?: string;
+	/** LinkedIn company name (defaults to text before " - " in `name`) */
+	company?: string;
+	/** LinkedIn location (defaults to `location`) */
+	location?: string;
+	/** Optional narrative intro paragraph above bullets on LinkedIn */
+	summary?: string;
+	/** Verbose LinkedIn bullets; falls back to portfolio `description` if omitted */
+	bullets?: string[];
+}
+
 export interface IExperience {
 	name: string;
 	location: string;
@@ -31,6 +44,14 @@ export interface IExperience {
 	description: string[];
 	skills?: string[];
 	resume?: IExperienceResume;
+	linkedin?: IExperienceLinkedIn;
+}
+
+export interface ILinkedInConfig {
+	/** LinkedIn headline (220-character limit) */
+	headline: string;
+	/** Verbose LinkedIn About section (2,600-character limit) */
+	about: string;
 }
 
 export interface IOpenSourceContribution {

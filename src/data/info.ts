@@ -1,5 +1,6 @@
 import type {
 	IExperience,
+	ILinkedInConfig,
 	IOpenSourceContribution,
 	IResumeConfig,
 	ITechnology,
@@ -95,6 +96,24 @@ export const info = {
 		],
 	} satisfies IResumeConfig,
 
+	linkedin: {
+		headline:
+			"AI-First Senior Software Engineer @ Twilio | Agent Identity, Agentic Workflows & Distributed Systems | ex-Okta (Auth0)",
+		about: `I'm an AI-first Senior Software Engineer and Technical Lead specializing in AI Agent Identity, agentic engineering workflows, and high-scale distributed systems.
+
+I don't just build AI-adjacent features—I build the infrastructure that lets AI agents authenticate and operate safely at scale, and I design the verifiable, agentic-factory coding workflows, integrations, and skills that let engineering teams ship with AI end-to-end.
+
+What I focus on:
+• AI Agent Identity & Standards: Leading engineering for Twilio's greenfield AI Agent Identity platform (formerly Stytch) from first commit through beta, building production MCP servers and WebMCP integrations, and contributing to the IETF OAuth Working Group on emerging agent identity standards.
+• AI-First Engineering & Agentic Workflows: Designing and building verifiable, agentic-factory coding infrastructure, integrations, workflows, and skills (Claude Code, automated agent loops) across Twilio—and previously championing AI-powered code reviews, support ticket triage, and customer-facing AI code generation at Okta/Auth0.
+• High-Scale Distributed Systems: Architecting low-latency, high-throughput cloud platforms—from improving Auth0 Actions serverless performance 40% at 5,000+ RPS (P99 < 300ms) and cutting Kubernetes cluster startup times by 45% to building observability frameworks and real-time data pipelines serving millions of users.
+
+Over 8+ years across product companies (Twilio, Okta/Auth0, Discover, Cox Automotive) and enterprise consulting (Slalom), I've owned systems end-to-end—partnering directly with product managers, customers, and executive stakeholders on what to build.
+
+Always open to conversations about AI agent identity, agentic engineering workflows, AI adoption at scale, and distributed systems.
+Portfolio & Live Resume: https://akorn.netlify.app/`,
+	} satisfies ILinkedInConfig,
+
 	about: `I'm a senior software engineer working on distributed systems and AI platforms. At Twilio I lead the build of a new AI Agent Identity platform, from first commit to production. Before that, at Okta, I worked on Auth0 Actions, the serverless platform that runs customer code inside login flows, holding P99 latency under 300ms at 5,000+ requests per second. Over 8+ years I've owned products end to end, from React frontends to APIs, infrastructure and observability, working directly with product managers and customers on what to build.`,
 
 	strengths: [
@@ -167,6 +186,12 @@ export const info = {
 					"Designed and built verifiable agentic-factory coding infra, integrations, workflows, and skills at Twilio.",
 				],
 			},
+			linkedin: {
+				title: "Senior Software Engineer, AI Agent Identity (Technical Lead)",
+				company: "Twilio (formerly Stytch)",
+				summary:
+					"AI-first technical lead for Twilio's greenfield AI Agent Identity platform—owning platform architecture, MCP/WebMCP integrations, IETF standards alignment, observability, and verifiable agentic-factory coding infrastructure across Twilio.",
+			},
 		},
 		{
 			name: "Okta - Senior Software Engineer (Auth0 Actions)",
@@ -211,6 +236,18 @@ export const info = {
 					"Reduced annual infrastructure costs via workload modeling, instance rightsizing, and load balancer tuning.",
 				],
 			},
+			linkedin: {
+				title: "Senior Software Engineer (Technical Lead) — Auth0 Actions",
+				summary:
+					"Technical Lead & AI Champion on Auth0 Actions, the serverless extensibility platform running custom customer code inside authentication and authorization flows at scale (99.99% uptime, 5,000+ RPS).",
+				bullets: [
+					"AI-Driven Workflows & AI Champion: Built LLM-driven support ticket triage to surface recurring Auth0 Actions issues, drove AI-powered code reviews, compliance automation, and documentation tools, and helped build customer-facing AI code generation features in Auth0.",
+					"Serverless Performance at Scale: Improved Auth0 Actions serverless performance by 40% under 5,000+ RPS peak load via caching optimizations while holding P99 latency under 300ms with container security isolation.",
+					"Kubernetes & CI/CD Scaling: Cut Kubernetes cluster startup time by 45% (2m 45s to 1m 30s) by parallelizing pod initialization and resource allocation, and accelerated CI/CD build/test pipelines by 50–80% through parallelization and caching.",
+					"Observability & Cost Optimization: Built observability tracking latency, errors, and resource usage, and reduced annual infrastructure costs via workload modeling, instance rightsizing, and load balancer tuning.",
+					"Product & Open Source: Partnered with PMs and customers to prioritize high-impact features and contributed fixes to Auth0's open-source Deploy CLI and Authorization Extension.",
+				],
+			},
 		},
 		{
 			name: "Slalom - Senior Software Engineering Consultant",
@@ -253,6 +290,16 @@ export const info = {
 					"Built Go and AWS serverless services for a Fortune 10 e-commerce client's EU regulatory compliance program.",
 					"Architected scalable, real-time data pipelines and APIs serving millions of users daily.",
 					"Instrumented large-scale distributed systems with observability for data-driven tuning and faster troubleshooting.",
+				],
+			},
+			linkedin: {
+				summary:
+					"Lead software engineering consultant delivering cloud-native distributed systems, APIs, and real-time data platforms for Fortune 500 enterprise clients.",
+				bullets: [
+					"Built Go and AWS serverless services for a Fortune 10 e-commerce client's EU regulatory compliance program.",
+					"Architected and delivered high-traffic GraphQL, REST, and gRPC APIs and real-time data pipelines supporting millions of daily users for BI and AI/ML workloads.",
+					"Instrumented large-scale distributed systems with observability for data-driven performance tuning and faster incident troubleshooting.",
+					"Served as technical advisor to enterprise clients—leading discovery sessions, presenting architecture to executive stakeholders, and mentoring junior engineers.",
 				],
 			},
 		},

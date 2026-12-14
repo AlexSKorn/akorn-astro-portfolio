@@ -10,7 +10,14 @@ const rootDir = resolve(__dirname, "..");
 const outDir = resolve(rootDir, "resume");
 const texPath = resolve(outDir, "AlexKornResume.tex");
 const previewPdfPath = resolve(outDir, "AlexKornResume.pdf");
+const linkedinPath = resolve(outDir, "linkedin.md");
 const publicPdfPath = resolve(rootDir, "public/assets/AlexKornResume.pdf");
+
+const LINKEDIN_LIMITS = {
+	headline: 220,
+	about: 2600,
+	experience: 2000,
+} as const;
 
 const MONTH_EXPANSIONS: Record<string, string> = {
 	Jan: "January",
@@ -303,12 +310,145 @@ ${sections.join("\n\n")}
 `;
 }
 
+function formatCharCount(label: string, text: string, limit: number): string {
+	const count = text.length;
+	const status = count > limit ? `OVER LIMIT by ${count - limit}` : "OK";
+	return `_${label}: ${count}/${limit} chars (${status})_`;
+}
+
+function generateLinkedInMarkdown(): string {
+	const experienceList: readonly IExperience[] = info.experience;
+	const educationList: readonly IExperience[] = info.education;
+
+	const headline = info.linkedin.headline.trim();
+	const about = info.linkedin.about.trim();
+
+	const experienceBlocks = experienceList.map((exp) => {
+		const parsed = splitRoleName(exp.name);
+		const title = exp.linkedin?.title ?? parsed.title;
+		const company = exp.linkedin?.company ?? parsed.company;
+		const location = exp.linkedin?.location ?? exp.location;
+		const dates = exp.startDate
+			? `${expandDatePart(exp.startDate)} – ${expandDatePart(exp.endDate)}`
+			: "";
+
+		const bullets =
+			exp.linkedin?.bullets ??
+			exp.description.map((line) => line.replace(/^-\s*/, "").trim());
+
+		const bodyParts: string[] = [];
+		if (exp.linkedin?.summary) {
+			bodyParts.push(exp.linkedin.summary.trim());
+		}
+		if (bullets.length > 0) {
+			bodyParts.push(bullets.map((b) => `• ${b}`).join("\n"));
+		}
+		if (exp.skills && exp.skills.length > 0) {
+			bodyParts.push(`Technologies: ${exp.skills.join(" · ")}`);
+		}
+
+		const body = bodyParts.join("\n\n");
+
+		return [
+			`### ${title} — ${company}`,
+			`**Dates:** ${dates} | **Location:** ${location}`,
+			formatCharCount("Description length", body, LINKEDIN_LIMITS.experience),
+			"",
+			"```text",
+			body,
+			"```",
+		].join("\n");
+	});
+
+	const educationLines = educationList.map((edu) => {
+		const dates = edu.startDate ? ` (${edu.startDate} – ${edu.endDate})` : "";
+		const desc = edu.description.length > 0 ? ` — ${edu.description.join(", ")}` : "";
+		return `- **${edu.name}** (${edu.location})${dates}${desc}`;
+	});
+
+	// Deduplicated skills across resume skill lines and portfolio technologies
+	const skillSet = new Set<string>();
+	for (const line of info.resume.skillLines) {
+		for (const group of line) {
+			if (group.label === "Certifications") continue;
+			for (const item of group.items) skillSet.add(item);
+		}
+	}
+	for (const tech of info.technologies) {
+		skillSet.add(tech.name);
+	}
+
+	const featuredLinks = [
+		`- Portfolio: ${info.baseUrl}/`,
+		`- Live Resume PDF: ${info.baseUrl}/assets/AlexKornResume.pdf`,
+	].join("\n");
+
+	return `<!-- Auto-generated from src/data/info.ts by scripts/generate-resume.mts -->
+<!-- Do not edit manually; update src/data/info.ts and run npm run resume:linkedin -->
+
+# LinkedIn Sync Copy
+
+Copy-pasteable sections generated from \`src/data/info.ts\`. Run \`git diff resume/linkedin.md\` after edits to see only what changed.
+
+---
+
+## Headline
+${formatCharCount("Headline length", headline, LINKEDIN_LIMITS.headline)}
+
+\`\`\`text
+${headline}
+\`\`\`
+
+---
+
+## About
+${formatCharCount("About length", about, LINKEDIN_LIMITS.about)}
+
+\`\`\`text
+${about}
+\`\`\`
+
+---
+
+## Featured Links
+${featuredLinks}
+
+---
+
+## Experience
+
+${experienceBlocks.join("\n\n---\n\n")}
+
+---
+
+## Education & Certifications
+${educationLines.join("\n")}
+
+---
+
+## Skills (${skillSet.size})
+\`\`\`text
+${Array.from(skillSet).join(", ")}
+\`\`\`
+`;
+}
+
 function main() {
 	const args = new Set(process.argv.slice(2));
+	const linkedinOnly = args.has("--linkedin") && !args.has("--compile") && !args.has("--publish");
+	const shouldGenerateLinkedIn = args.has("--linkedin") || args.has("--publish");
 	const shouldCompile = args.has("--compile") || args.has("--publish");
 	const shouldPublish = args.has("--publish");
 
 	mkdirSync(outDir, { recursive: true });
+
+	if (shouldGenerateLinkedIn) {
+		const linkedinMd = generateLinkedInMarkdown();
+		writeFileSync(linkedinPath, linkedinMd, "utf8");
+		console.log(`Generated ${linkedinPath}`);
+		if (linkedinOnly) return;
+	}
+
 	const latex = generateLatex();
 	writeFileSync(texPath, latex, "utf8");
 	console.log(`Generated ${texPath}`);
